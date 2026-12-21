@@ -2,7 +2,7 @@
 // ABOUTME: Validates version comparison and update status logic
 
 import { describe, it, expect } from 'vitest';
-import { isNewerVersion, parseGitHubRelease, readLastError } from '../../../server/services/update.js';
+import { isNewerVersion, parseGitHubRelease, readLastError, setCurrentVersion, getUpdateStatus } from '../../../server/services/update.js';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
@@ -87,5 +87,12 @@ describe('readLastError', () => {
     ].join('\n'));
     expect(readLastError(logPath)).toBeNull();
     fs.rmSync(tmpDir, { recursive: true });
+  });
+});
+
+describe('setCurrentVersion', () => {
+  it('reports the running version without starting the update checker', () => {
+    setCurrentVersion('9.8.7');
+    expect(getUpdateStatus().currentVersion).toBe('9.8.7');
   });
 });

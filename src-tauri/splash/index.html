@@ -1,0 +1,35 @@
+<!-- ABOUTME: Startup screen shown while the reRun desktop shell boots its local server -->
+<!-- ABOUTME: The launcher puts an error message in the URL hash when startup fails -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>reRun</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; color: #55ff55; }
+      body { display: flex; align-items: center; justify-content: center; font-family: "Courier New", monospace; }
+      main { max-width: 640px; padding: 24px; text-align: center; }
+      h1 { letter-spacing: 0.3em; text-shadow: 0 0 8px #00aa00; }
+      #error { display: none; color: #ff5555; white-space: pre-wrap; text-align: left; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>reRun</h1>
+      <p id="status">Rewinding the tapes&hellip;</p>
+      <p id="error"></p>
+    </main>
+    <script>
+      function renderError() {
+        var message = decodeURIComponent(location.hash.slice(1));
+        if (!message) return;
+        document.getElementById('status').textContent = 'reRun could not start.';
+        var el = document.getElementById('error');
+        el.textContent = message;
+        el.style.display = 'block';
+      }
+      window.addEventListener('hashchange', renderError);
+      renderError();
+    </script>
+  </body>
+</html>
