@@ -7,6 +7,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { getUpdateStatus, setUpdating, forceCheck } from '../services/update.js';
 import { resolveBackupDir } from '../lib/resolve-backup-dir.js';
+import { isDesktopMode } from '../lib/desktop.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,6 +26,13 @@ export function createUpdateRoutes(db: any, dbPath: string, defaultBackupDir: st
   });
 
   routes.post('/install', async (c) => {
+    // The zip/PM2 updater cannot replace files inside a bundled desktop app
+    if (isDesktopMode()) {
+      return c.json({
+        error: 'Updates for the desktop app come through the desktop app itself, not the in-app updater.',
+      }, 409);
+    }
+
     const status = getUpdateStatus();
 
     if (!status.availableUpdate) {

@@ -24,6 +24,7 @@ import { createTmdbRoutes } from './routes/tmdb.js';
 import { createUpdateRoutes } from './routes/update.js';
 import { createFilesystemRoutes } from './routes/filesystem.js';
 import { startUpdateChecker } from './services/update.js';
+import { isDesktopMode } from './lib/desktop.js';
 import { createAutoBackupMiddleware } from './middleware/auto-backup.js';
 import { DB_PATH } from './db/index.js';
 import { purgeInactiveRecords } from './lib/purge.js';
@@ -72,8 +73,10 @@ app.route('/api/backup', createBackupRoutes(db, {
 }));
 app.route('/api/update', createUpdateRoutes(db, DB_PATH, defaultBackupDir));
 
-// Start update checker
-startUpdateChecker(pkg.version, path.dirname(DB_PATH));
+// Start update checker (zip/PM2 installs only; the desktop app ships updates itself)
+if (!isDesktopMode()) {
+  startUpdateChecker(pkg.version, path.dirname(DB_PATH));
+}
 
 // Purge records that have been soft-deleted for 30+ days
 purgeInactiveRecords(db);

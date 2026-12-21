@@ -1,7 +1,7 @@
 // ABOUTME: Tests for update status and install API endpoints
 // ABOUTME: Validates update status response shape and install trigger behavior
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { Hono } from 'hono';
 
 vi.mock('../../../server/services/update.js', () => {
@@ -95,5 +95,30 @@ describe('Update routes', () => {
     const res = await app.request('/api/update/status');
     const body = await res.json();
     expect(body.lastError).toBe('UPDATE FAILED: Download failed: 404');
+  });
+  describe('in desktop mode (RERUN_DESKTOP=1)', () => {
+    beforeEach(() => {
+      process.env.RERUN_DESKTOP = '1';
+      vi.mocked(updateService.setUpdating).mockClear();
+      setMockStatus({
+        currentVersion: '0.1.0',
+        availableUpdate: { version: '0.2.0', downloadUrl: 'https://example.com/v0.2.0.zip', tagName: 'v0.2.0' },
+        lastChecked: '2026-03-05T10:00:00.000Z',
+        updating: false,
+        lastError: null,
+      });
+    });
+
+    afterEach(() => {
+      delete process.env.RERUN_DESKTOP;
+    });
+
+    it('POST /api/update/install refuses with 409 and explains updates come through the desktop app', async () => {
+      const res = await app.request('/api/update/install', { method: 'POST' });
+      expect(res.status).toBe(409);
+      const body = await res.json();
+      expect(body.error).toMatch(/desktop app/i);
+      expect(updateService.setUpdating).not.toHaveBeenCalledWith(true);
+    });
   });
 });
