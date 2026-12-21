@@ -120,5 +120,14 @@ describe('Update routes', () => {
       expect(body.error).toMatch(/desktop app/i);
       expect(updateService.setUpdating).not.toHaveBeenCalledWith(true);
     });
+
+    it('POST /api/update/check returns current status without checking GitHub releases', async () => {
+      vi.mocked(updateService.forceCheck).mockClear();
+      const res = await app.request('/api/update/check', { method: 'POST' });
+      expect(res.status).toBe(200);
+      const body = await res.json();
+      expect(body).toHaveProperty('currentVersion');
+      expect(updateService.forceCheck).not.toHaveBeenCalled();
+    });
   });
 });

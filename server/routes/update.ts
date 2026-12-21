@@ -21,6 +21,10 @@ export function createUpdateRoutes(db: any, dbPath: string, defaultBackupDir: st
   });
 
   routes.post('/check', async (c) => {
+    // Desktop builds don't install GitHub release zips, so there is nothing to check
+    if (isDesktopMode()) {
+      return c.json(getUpdateStatus());
+    }
     const status = await forceCheck();
     return c.json(status);
   });

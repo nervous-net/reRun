@@ -120,8 +120,12 @@ export function setUpdating(updating: boolean): void {
   }
 }
 
-export function startUpdateChecker(currentVersion: string, dataDir?: string): void {
+export function setCurrentVersion(currentVersion: string): void {
   cachedStatus.currentVersion = currentVersion;
+}
+
+export function startUpdateChecker(currentVersion: string, dataDir?: string): void {
+  setCurrentVersion(currentVersion);
   if (dataDir) {
     logFilePath = path.join(dataDir, 'update.log');
   }
