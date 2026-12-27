@@ -9,6 +9,8 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
+    // Desktop tests need staged resources or a built .app; see vitest.desktop.config.ts
+    exclude: ['tests/desktop/**', 'node_modules/**'],
     environmentMatchGlobs: [
       ['tests/client/**', 'jsdom'],
     ],

@@ -20,7 +20,13 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
-    "setup": "tsx scripts/setup.ts"
+    "setup": "tsx scripts/setup.ts",
+    "desktop:stage": "node scripts/desktop/stage-server.mjs && node scripts/desktop/fetch-node.mjs",
+    "desktop:dev": "npm run desktop:stage && tauri dev",
+    "desktop:build": "npm run desktop:stage && tauri build",
+    "test:integration:desktop": "npm run desktop:stage && vitest run -c vitest.desktop.config.ts tests/desktop/staged-server.test.ts",
+    "test:e2e:desktop": "vitest run -c vitest.desktop.config.ts tests/desktop/app.e2e.test.ts",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml"
   },
   "dependencies": {
     "@hono/node-server": "^1",
@@ -36,6 +42,7 @@
     "react-router-dom": "^7"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
     "@testing-library/jest-dom": "^6",
     "@testing-library/react": "^16",
     "@types/better-sqlite3": "^7",
@@ -44,6 +51,7 @@
     "@vitejs/plugin-react": "^4",
     "concurrently": "^9",
     "drizzle-kit": "^0.30",
+    "esbuild": "^0.28.2",
     "jsdom": "^25",
     "tsx": "^4",
     "typescript": "^5",

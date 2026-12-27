@@ -1,0 +1,16 @@
+# ABOUTME: Cargo manifest for the reRun Tauri desktop shell
+# ABOUTME: The shell launches the bundled Node server as a sidecar and shows it in a webview
+
+[package]
+name = "rerun-desktop"
+version = "0.3.10"
+description = "reRun video rental POS desktop app"
+license = "GPL-3.0-or-later"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"

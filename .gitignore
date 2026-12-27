@@ -10,3 +10,9 @@ data/
 # release build artifacts
 rerun-v*.zip
 *.zip
+
+# Tauri desktop build: generated sidecar, staged server, and cargo output
+src-tauri/binaries/
+src-tauri/resources/
+src-tauri/target/
+src-tauri/gen/
